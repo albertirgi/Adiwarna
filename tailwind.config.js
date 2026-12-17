@@ -47,7 +47,6 @@ export default {
       },
       animation: {
         spin: "spin 20s linear infinite",
-        moveBackground: "moveBackground 2s linear infinite",
         marquee: "marquee 10s linear infinite",
         marquee2: "marquee2 10s linear infinite",
       },
@@ -55,10 +54,6 @@ export default {
         spin: {
           "0%": { transform: "rotate(0deg)" },
           "100%": { transform: "rotate(360deg)" },
-        },
-        moveBackground: {
-          "0%": { backgroundPosition: "0% 0%" },
-          "100%": { backgroundPosition: "100% 100%" },
         },
         marquee: {
           "0%": { transform: "translateX(0%)" },

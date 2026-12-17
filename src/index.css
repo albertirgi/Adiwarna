@@ -2,16 +2,15 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
 /* PREVENT OVERSCROLL */
 html,
 body {
     overscroll-behavior: none;
-}
-
-/* STOP STICKY NAVBAR */
-.stop-nav {
-    bottom: auto;
-    top: auto;
 }
 
 /* REMOVE SCROLLBAR INDICATOR */
@@ -27,4 +26,146 @@ body::-webkit-scrollbar {
     scrollbar-width: none;
     -ms-overflow-style: none;
 }
- 
+
+/* ---------- SCROLL REVEAL ----------
+   data-reveal         fade up
+   data-reveal="mask"  text rises out of its own baseline
+   data-reveal="img"   wipes up and settles from a slight zoom
+   data-reveal="line"  draws downward
+   Armed by src/helpers/reveal.js, which adds .is-in when the element scrolls into view. */
+.js-reveal [data-reveal] {
+    transition: opacity 900ms var(--ease-out), transform 900ms var(--ease-out);
+}
+.js-reveal [data-reveal]:not(.is-in) {
+    opacity: 0;
+    transform: translateY(2rem);
+}
+
+/* bottom inset and translateY travel the same distance, so the clip edge stays put: a real mask */
+.js-reveal [data-reveal="mask"] {
+    clip-path: inset(-0.2em -0.3em -0.3em);
+    transition: transform 1000ms var(--ease-out), clip-path 1000ms var(--ease-out);
+}
+.js-reveal [data-reveal="mask"]:not(.is-in) {
+    opacity: 1;
+    transform: translateY(100%);
+    clip-path: inset(-0.2em -0.3em 100%);
+}
+
+.js-reveal [data-reveal="img"] {
+    clip-path: inset(0);
+    transition: clip-path 1200ms var(--ease-in-out), transform 1600ms var(--ease-out);
+}
+.js-reveal [data-reveal="img"]:not(.is-in) {
+    opacity: 1;
+    transform: scale(1.08);
+    clip-path: inset(100% 0 0 0);
+}
+
+.js-reveal [data-reveal="line"] {
+    transform-origin: top;
+    transition: transform 1400ms var(--ease-in-out);
+}
+.js-reveal [data-reveal="line"]:not(.is-in) {
+    opacity: 1;
+    transform: scaleY(0);
+}
+
+/* ---------- ROUTE CURTAIN (src/components/global/Curtain.jsx) ---------- */
+.curtain {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    pointer-events: none;
+}
+.curtain > * {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    animation: curtain-lift 900ms var(--ease-in-out) both;
+}
+.curtain > :first-child {
+    background: #ffd43b;
+    animation-delay: 120ms;
+}
+.curtain > :last-child {
+    background: #5c05d7;
+}
+.curtain img {
+    width: 4.5rem;
+    animation: curtain-mark 700ms var(--ease-out) both;
+}
+@keyframes curtain-lift {
+    from { clip-path: inset(0); }
+    to { clip-path: inset(0 0 100% 0); }
+}
+@keyframes curtain-mark {
+    from { opacity: 0; transform: rotate(-120deg) scale(0.8); }
+}
+
+/* ---------- HOME INTRO ----------
+   The loader collapses into the centre while the hero video settles in behind it. */
+.iris-out {
+    animation: iris-out 1100ms var(--ease-in-out) forwards;
+}
+@keyframes iris-out {
+    from { clip-path: circle(75% at 50% 50%); }
+    to { clip-path: circle(0% at 50% 50%); }
+}
+.zoom-settle {
+    animation: zoom-settle 2000ms var(--ease-out) both;
+}
+@keyframes zoom-settle {
+    from { transform: scale(1.15); }
+}
+
+/* ---------- AMBIENT MOTION ---------- */
+/* zero-gravity drift; `translate` composes with hover's `transform: scale()` */
+.float {
+    animation: float 6s ease-in-out infinite;
+}
+.float:nth-child(even) {
+    animation-duration: 7.5s;
+    animation-delay: -3s;
+}
+.float:nth-child(3n) {
+    animation-duration: 5.2s;
+    animation-delay: -1.5s;
+}
+@keyframes float {
+    50% { translate: 0 -0.9rem; }
+}
+
+@keyframes fade-out {
+    to { opacity: 0; }
+}
+
+/* Fewer and gentler: keep the fades, drop the movement. */
+@media (prefers-reduced-motion: reduce) {
+    .js-reveal [data-reveal]:not(.is-in) {
+        opacity: 0;
+        transform: none;
+        clip-path: none;
+    }
+    .js-reveal [data-reveal] {
+        clip-path: none;
+        transition: opacity 400ms ease;
+    }
+    .curtain > *,
+    .iris-out {
+        animation: fade-out 300ms ease forwards;
+    }
+    .curtain img,
+    .zoom-settle,
+    .float {
+        animation: none;
+    }
+    .orbit-dot {
+        display: none;
+    }
+    .animate-marquee,
+    .animate-marquee2 {
+        animation-play-state: paused;
+    }
+}

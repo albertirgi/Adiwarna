@@ -11,59 +11,49 @@ import Footer from "../global/Footer";
 
 const Home = () => {
   useEffect(() => {
-    // STOP STICKY NAVBAR LOGIC
-    setTimeout(() => {
-      const navbar = document.getElementById("navbar");
-      const mainVideo = document.getElementById("mainVideo");
-      const offset = navbar.offsetHeight;
-
-      const handleScroll = () => {
-        const videoHeight = mainVideo.offsetHeight;
-        const scrollPosition = window.scrollY;
-
-        if (scrollPosition >= videoHeight - offset) {
-          navbar.classList.add("stop-nav");
-          navbar.style.position = "absolute";
-          navbar.style.top = `${videoHeight - offset}px`;
-        } else {
-          navbar.classList.remove("stop-nav");
-          navbar.style.position = "fixed";
-          navbar.style.top = "0";
-        }
-      };
-
-      window.addEventListener("scroll", handleScroll);
-
-      return () => {
-        window.removeEventListener("scroll", handleScroll);
-      };
-    }, 7200);
-
-    // LOADING VIDEO LOGIC
-    const loadingVideo = document.getElementById("loadingVideo");
-    const mainVideo = document.getElementById("main-video");
+    const loading = document.getElementById("loadingVideo");
+    const hero = document.getElementById("main-video");
     const mainContent = document.getElementById("mainContent");
-    const kelanaMotion = document.getElementById("kelanaMotion");
     const navbar = document.getElementById("navbar");
+    const timers = [];
+    let started = false;
 
-    const handleVideoEnd = () => {
-      setTimeout(() => {
-        loadingVideo.style.opacity = "0";
-        kelanaMotion.style.display = "block";
-        mainVideo.classList.remove("hidden");
-        setTimeout(() => {
-          loadingVideo.style.zIndex = "-21";
-        }, 500);
-        setTimeout(() => {
-          mainContent.classList.remove("hidden");
-        }, 4000);
-        setTimeout(() => {
-          navbar.style.opacity = "100";
-        }, 4500);
-      }, 0);
+    // Navbar stays fixed over the hero video, then scrolls away with it.
+    const onScroll = () => {
+      const stop = hero.offsetHeight - navbar.offsetHeight;
+      const past = window.scrollY >= stop;
+      navbar.style.position = past ? "absolute" : "fixed";
+      navbar.style.top = past ? `${stop}px` : "0";
     };
 
-    loadingVideo.onended = handleVideoEnd;
+    // Intro: the loader irises shut into the centre, where the kelana wordmark then draws itself.
+    const start = () => {
+      if (started) return;
+      started = true;
+      hero.classList.remove("hidden");
+      loading.classList.add("iris-out");
+      timers.push(
+        setTimeout(() => (loading.style.display = "none"), 1100),
+        setTimeout(() => mainContent.classList.remove("hidden"), 4000),
+        setTimeout(() => {
+          navbar.style.opacity = "1";
+          window.addEventListener("scroll", onScroll);
+        }, 4500)
+      );
+    };
+
+    loading.addEventListener("ended", start);
+    loading.addEventListener("error", start);
+    // Autoplay blocked (e.g. iOS Low Power Mode): skip the loader instead of hanging on it.
+    loading.play().catch(start);
+
+    return () => {
+      started = true;
+      timers.forEach(clearTimeout);
+      loading.removeEventListener("ended", start);
+      loading.removeEventListener("error", start);
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
 
   return (

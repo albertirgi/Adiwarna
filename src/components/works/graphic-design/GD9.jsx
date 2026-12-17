@@ -44,24 +44,24 @@ const GD9 = () => {
             <div className="flex lg:mb-6 xl:mb-12">
               <div className="w-[58%] flex flex-col justify-between">
                 <div className="flex-col">
-                  <p className="font-bold font-jakarta-sans text-custom-purple leading-tight lg:text-[2.05em] xl:text-[2.9em]">Aku dan Tubuhku</p>
+                  <p data-reveal="mask" className="font-bold font-jakarta-sans text-custom-purple leading-tight lg:text-[2.05em] xl:text-[2.9em]">Aku dan Tubuhku</p>
                 </div>
                 <div className="flex-col self-end">
                   <p className="font-extralight font-caslon-condensed text-custom-purple lg:text-[1.2em] xl:text-[1.6em] mb-1">Stefani</p>
                   <div className="flex">
                     <div className="w-[30%]">
                       <div className="flex">
-                        <img src={Email} className="flex justify-between items-start text-center w-[10%] lg:mr-2 xl:mr-3" />
+                        <img loading="lazy" decoding="async" src={Email} className="flex justify-between items-start text-center w-[10%] lg:mr-2 xl:mr-3" />
                         <p className="font-extralight italic font-caslon-condensed text-custom-purple lg:text-[0.8em] xl:text-[0.95em]">Fani14.SMPKBWS@gmail.com</p>
                       </div>
                       <div className="flex mt-1">
-                        <img src={LinkedIn} className="flex justify-between items-start text-center w-[10%] lg:mr-2 xl:mr-3" />
+                        <img loading="lazy" decoding="async" src={LinkedIn} className="flex justify-between items-start text-center w-[10%] lg:mr-2 xl:mr-3" />
                         <p className="italic font-extralight font-caslon-condensed text-custom-purple lg:text-[0.8em] xl:text-[0.95em]">Stefani Handoko</p>
                       </div>
                     </div>
                     <div className="w-[10%]"></div>
                     <div className="w-[70%]">
-                      <p className="font-semilight font-jakarta-sans text-custom-purple text-justify lg:text-[0.8em] xl:text-[1em]">
+                      <p data-reveal className="font-semilight font-jakarta-sans text-custom-purple text-justify lg:text-[0.8em] xl:text-[1em]">
                         “Aku dan Tubuhku” adalah sebuah busy book yang mengangkat tema pendidikan seks untuk anak usia pra sekolah. Dilengkapi dengan berbagai material dan tekstur, buku ini sekaligus dapat menunjang perkembangan sensorik anak. Buku ini tentunya telah disesuaikan dengan tingkat
                         pemahaman dan karakter dari anak usia pra sekolah sehingga orang tua tidak perlu merasa ragu dan bimbang. Melalui uji coba pada KB/TK, “Aku dan Tubuhku” telah teruji efektif bagi anak-anak usia 3 hingga 5 tahun sebagai media untuk bermain dan belajar. Berbagai kegiatan dan
                         permainan interaktif, seperti dress up, lift a flap, slide, dan lain sebagainya, dapat dimainkan dengan mudah oleh anak-anak usia pra sekolah. Selain itu, busy book “Aku dan Tubuhku” juga dilengkapi dengan guide book untuk orang tua yang menjelaskan secara rinci mengenai
@@ -72,24 +72,24 @@ const GD9 = () => {
                 </div>
               </div>
               <div className="w-[4.5%]"></div>
-              <img src={Profile} className="flex justify-between items-start text-center w-[37.5%]" alt="Picture1" />
+              <img data-reveal="img" loading="lazy" decoding="async" src={Profile} className="flex justify-between items-start text-center w-[37.5%]" alt="Picture1" />
             </div>
 
             <div className="flex gap-5 lg:mb-5 xl:mb-7">
               <div className="w-[50%] flex flex-col">
                 <div className="flex flex-col">
-                  <img src={Picture1} />
+                  <img data-reveal="img" loading="lazy" decoding="async" src={Picture1} />
                   <div className="mt-5 w-[80%] flex flex-col self-end">
-                    <img src={Picture3} className="" />
+                    <img data-reveal="img" loading="lazy" decoding="async" src={Picture3} className="" />
                   </div>
                 </div>
               </div>
               <div className="w-[50%] flex flex-col">
                 <div className="flex flex-col">
-                  <img src={Picture2} className="flex justify-between items-start text-center" />
+                  <img data-reveal="img" loading="lazy" decoding="async" src={Picture2} className="flex justify-between items-start text-center" />
                   <div className="mt-5 flex gap-5 w-[48.4%]">
-                    <img src={Picture4} />
-                    <img src={Picture5} />
+                    <img data-reveal="img" loading="lazy" decoding="async" src={Picture4} />
+                    <img data-reveal="img" loading="lazy" decoding="async" src={Picture5} />
                   </div>
                 </div>
               </div>
@@ -105,23 +105,23 @@ const GD9 = () => {
           <div className="flex flex-col lg:hidden">
             <div className="flex mt-8">
               <div className="w-full h-full flex flex-col">
-                <p className="font-bold font-jakarta-sans text-custom-purple leading-tight text-[12px] mt-2 mb-10">Aku dan Tubuhku</p>
+                <p data-reveal="mask" className="font-bold font-jakarta-sans text-custom-purple leading-tight text-[12px] mt-2 mb-10">Aku dan Tubuhku</p>
                 <div className="flex flex-col">
                   <p className="font-extralight font-caslon-condensed text-custom-purple text-[8px] mb-1">Stefani</p>
                   <div className="flex">
-                    <img src={Email} className="flex justify-between items-start text-center w-[3%] mr-1" />
+                    <img loading="lazy" decoding="async" src={Email} className="flex justify-between items-start text-center w-[3%] mr-1" />
                     <p className="font-extralight italic font-caslon-condensed text-custom-purple text-[7px]">Fani14.SMPKBWS@gmail.com</p>
                   </div>
                   <div className="flex">
-                    <img src={LinkedIn} className="flex justify-between items-start text-center w-[3%] mr-1" />
+                    <img loading="lazy" decoding="async" src={LinkedIn} className="flex justify-between items-start text-center w-[3%] mr-1" />
                     <p className="italic font-extralight font-caslon-condensed text-custom-purple text-[7px]">Stefani Handoko</p>
                   </div>
                 </div>
               </div>
-              <img src={Profile} className="flex justify-between items-start text-center w-[35%]" alt="Picture1" />
+              <img data-reveal="img" loading="lazy" decoding="async" src={Profile} className="flex justify-between items-start text-center w-[35%]" alt="Picture1" />
             </div>
             <div className="flex flex-col pl-10 mt-2">
-              <p className="font-semilight font-jakarta-sans text-custom-purple text-justify text-[8px]">
+              <p data-reveal className="font-semilight font-jakarta-sans text-custom-purple text-justify text-[8px]">
               “Aku dan Tubuhku” adalah sebuah busy book yang mengangkat tema pendidikan seks untuk anak usia pra sekolah. Dilengkapi dengan berbagai material dan tekstur, buku ini sekaligus dapat menunjang perkembangan sensorik anak. Buku ini tentunya telah disesuaikan dengan tingkat
                         pemahaman dan karakter dari anak usia pra sekolah sehingga orang tua tidak perlu merasa ragu dan bimbang. Melalui uji coba pada KB/TK, “Aku dan Tubuhku” telah teruji efektif bagi anak-anak usia 3 hingga 5 tahun sebagai media untuk bermain dan belajar. Berbagai kegiatan dan
                         permainan interaktif, seperti dress up, lift a flap, slide, dan lain sebagainya, dapat dimainkan dengan mudah oleh anak-anak usia pra sekolah. Selain itu, busy book “Aku dan Tubuhku” juga dilengkapi dengan guide book untuk orang tua yang menjelaskan secara rinci mengenai
@@ -129,14 +129,14 @@ const GD9 = () => {
               </p>
 
               <div className="flex flex-col gap-2 mt-2">
-                <img src={Mobile1} className="flex justify-between items-start text-center w-[100%] h-fit" />
+                <img data-reveal="img" loading="lazy" decoding="async" src={Mobile1} className="flex justify-between items-start text-center w-[100%] h-fit" />
                 <div className="flex gap-2">
-                  <img src={Mobile2} className="flex justify-between items-start text-center w-[49%] h-fit" />
-                  <img src={Mobile3} className="flex justify-between items-start text-center w-[49%] h-fit" />
+                  <img data-reveal="img" loading="lazy" decoding="async" src={Mobile2} className="flex justify-between items-start text-center w-[49%] h-fit" />
+                  <img data-reveal="img" loading="lazy" decoding="async" src={Mobile3} className="flex justify-between items-start text-center w-[49%] h-fit" />
                 </div>
                 <div className="flex gap-2">
-                  <img src={Mobile4} className="flex justify-between items-start text-center w-[49%] h-fit" />
-                  <img src={Mobile5} className="flex justify-between items-start text-center w-[49%] h-fit" />
+                  <img data-reveal="img" loading="lazy" decoding="async" src={Mobile4} className="flex justify-between items-start text-center w-[49%] h-fit" />
+                  <img data-reveal="img" loading="lazy" decoding="async" src={Mobile5} className="flex justify-between items-start text-center w-[49%] h-fit" />
                 </div>
               </div>
               <div className="w-full flex items-end justify-end mt-16 mb-4">

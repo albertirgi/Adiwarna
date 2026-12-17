@@ -11,7 +11,8 @@ const Event = () => {
       <div id="event-detail" className="bg-2-2 bg-no-repeat bg-cover">
         <div className="flex relative flex-col mx-auto lg:max-w-[1024px] xl:max-w-[1440px] lg:px-14  xl:px-8">
           <h1 className="text-custom-white font-jakarta-sans lg:text-[48px] xl:text-[76px] font-bold pt-16 pb-4">
-            upcoming <span className="font-normal font-caslon-text italic">event</span>
+            <span data-reveal="mask" className="inline-block">upcoming</span>{" "}
+            <span data-reveal="mask" className="inline-block font-normal font-caslon-text italic">event</span>
           </h1>
           <div className="grid gap-x-8 gap-y-24 grid-cols-3 px-8 mb-64">
             {events.map((event) => (

@@ -1,4 +1,4 @@
-import LogoAll from "../../assets/images/logo-all.png";
+import LogoAll from "../../assets/images/logo-all.webp";
 import LogoIG from "../../assets/images/logo-ig.svg";
 import LogoMail from "../../assets/images/logo-mail.svg";
 
@@ -8,7 +8,7 @@ const Footer = () => {
       <div className="flex relative flex-col w-full mx-auto lg:max-w-[1024px] xl:max-w-[1440px]">
         <div className="flex mb-8 xl:mb-12">
           <div className="flex">
-            <img src={LogoAll} className="h-[100px] w-[140px] mt-[46px] mr-4 lg:h-[160px] lg:w-[200px] lg:mr-10 lg:mt-[75px] xl:h-[240px] xl:w-[300px] xl:mr-14 xl:mt-[68px]" />
+            <img loading="lazy" decoding="async" src={LogoAll} className="h-[100px] w-[140px] mt-[46px] mr-4 lg:h-[160px] lg:w-[200px] lg:mr-10 lg:mt-[75px] xl:h-[240px] xl:w-[300px] xl:mr-14 xl:mt-[68px]" />
           </div>
           <div className="flex flex-col w-full">
             <div className="flex grow gap-5 justify-between lg:mt-[50px] xl:mt-[120px] text-[6px] lg:text-xs text-custom-white">
