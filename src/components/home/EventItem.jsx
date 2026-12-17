@@ -1,30 +1,15 @@
 import PropTypes from "prop-types";
-import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 
 const EventItem = ({ id, img, name, desc, date }) => {
-  const eventImageRef = useRef(null);
   const href = `/event/${id}`;
-
-  useEffect(() => {
-    const eventImage = eventImageRef.current;
-
-    if (eventImage) {
-      eventImage.addEventListener("click", () => {
-        const link = eventImage.querySelector(".link");
-        link.click();
-      });
-    }
-  }, []);
   return (
-    <div className="flex flex-col w-fit">
+    <div data-reveal className="flex flex-col w-fit">
       <div className="h-fit relative w-full transition-all duration-300 ease-in-out object-fill event-image">
-        <img src={img} className="w-full h-full"></img>
-        <div ref={eventImageRef} className="link-overlay hover:cursor-pointer w-full h-full absolute inset-0 flex items-center justify-center bg-black/50 opacity-0 transition-opacity hover:opacity-100 duration-300 ease-in-out">
-          <Link to={href} className="link text-center text-custom-white lg:text-[16px] xl:text-[20px]">
-            More...
-          </Link>
-        </div>
+        <img loading="lazy" decoding="async" src={img} alt={name} className="w-full h-full"></img>
+        <Link to={href} className="link-overlay w-full h-full absolute inset-0 flex items-center justify-center text-center text-custom-white lg:text-[16px] xl:text-[20px] bg-black/50 opacity-0 transition-opacity hover:opacity-100 focus-visible:opacity-100 duration-300 ease-in-out">
+          More...
+        </Link>
       </div>
       <div className="h-full flex flex-col gap-y-2 lg:gap-y-0 pt-2 lg:pt-0">
         <div className="basis-3/6 lg:basis-0 lg:h-2/5">

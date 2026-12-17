@@ -12,15 +12,16 @@ const EventDetail = () => {
       <div id="event-detail" className="bg-7 bg-no-repeat bg-cover lg:px-14  xl:px-20">
         <div className="flex relative flex-col h-screen lg:h-auto mx-auto px-3 lg:px-0 lg:max-w-[1024px] xl:max-w-[1440px] ">
           <h1 className="text-custom-white font-jakarta-sans text-[36px] lg:text-[48px] xl:text-[76px] font-bold mt-16 xl:mt-20  mb-4">
-            upcoming <span className="font-normal font-caslon-text italic">event</span>
+            <span data-reveal="mask" className="inline-block">upcoming</span>{" "}
+            <span data-reveal="mask" className="inline-block font-normal font-caslon-text italic">event</span>
           </h1>
           <div className="grid px-6 lg:px-0 lg:grid-cols-2 lg:gap-x-20 w-full ">
             <div className="flex justify-end">
               <div className="lg:h-[360px] xl:h-[650px] xl:w-[520px] relative w-full object-fill">
-                <img src={event.img} className="w-full h-full"></img>
+                <img loading="lazy" decoding="async" data-reveal="img" src={event.img} alt={event.title} className="w-full h-full"></img>
               </div>
             </div>
-            <div className="flex flex-col justify-center">
+            <div data-reveal className="flex flex-col justify-center">
               {event.sub == "" ? (
                 <h1 className="text-custom-white font-jakarta-sans font-bold text-[24px] lg:text-[36px] xl:text-[40px] pt-4 lg:pt-0 lg:pb-4">{event.title}</h1>
               ) : (
@@ -33,12 +34,12 @@ const EventDetail = () => {
               <p className="text-custom-white font-jakarta-sans font-light text-[10px] lg:text-[16px] xl:text-[20px] pb-4">Date: {event.date}</p>
               <div className="flex flex-row gap-x-1 lg:gap-x-4 h-fit w-full ">
                 {event.brief != "" && (
-                  <a href={event.brief} target="_blank" rel="noreferrer" className="w-full lg:w-[256px] lg:h-[32px] xl:w-[304px] h-[36px] xl:h-[40px] bg-transparent border lg:border-2 border-white rounded-3xl text-custom-white flex items-center justify-center font-jakarta-sans font-bold text-[12px] lg:text-[16px] xl:text-[20px]">
+                  <a href={event.brief} target="_blank" rel="noreferrer" className="w-full lg:w-[256px] lg:h-[32px] xl:w-[304px] h-[36px] xl:h-[40px] bg-transparent border lg:border-2 border-white rounded-3xl text-custom-white flex items-center justify-center transition-transform duration-150 ease-[var(--ease-out)] active:scale-95 font-jakarta-sans font-bold text-[12px] lg:text-[16px] xl:text-[20px]">
                     Brief Lomba
                   </a>
                 )}
                 {event.regist != "" && (
-                  <a href={event.regist} target="_blank" rel="noreferrer" className="w-full lg:w-[256px] lg:h-[32px] xl:w-[304px] h-[36px] xl:h-[40px] bg-custom-purple rounded-3xl text-custom-white flex items-center justify-center font-jakarta-sans font-bold text-[12px] lg:text-[16px] xl:text-[20px]">
+                  <a href={event.regist} target="_blank" rel="noreferrer" className="w-full lg:w-[256px] lg:h-[32px] xl:w-[304px] h-[36px] xl:h-[40px] bg-custom-purple rounded-3xl text-custom-white flex items-center justify-center transition-transform duration-150 ease-[var(--ease-out)] active:scale-95 font-jakarta-sans font-bold text-[12px] lg:text-[16px] xl:text-[20px]">
                     Registration
                   </a>
                 )}

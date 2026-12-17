@@ -44,20 +44,20 @@ const GD2 = () => {
             <div className="flex lg:mb-6 xl:mb-12">
               <div className="w-[58%] flex flex-col justify-between">
                 <div className="flex-col">
-                  <p className="font-bold font-jakarta-sans text-custom-purple leading-tight lg:text-[2.05em] xl:text-[2.9em]">HikeIndo</p>
+                  <p data-reveal="mask" className="font-bold font-jakarta-sans text-custom-purple leading-tight lg:text-[2.05em] xl:text-[2.9em]">HikeIndo</p>
                 </div>
                 <div className="flex-col self-end">
                   <p className="font-extralight font-caslon-condensed text-custom-purple lg:text-[1.2em] xl:text-[1.6em]">Natasha Wisheilla</p>
                   <div className="flex">
                     <div className="w-[25%]">
                       <div className="flex">
-                        <img src={Email} className="flex justify-between items-start text-center w-[10%] lg:mr-2 xl:mr-3" />
+                        <img loading="lazy" decoding="async" src={Email} className="flex justify-between items-start text-center w-[10%] lg:mr-2 xl:mr-3" />
                         <p className="font-extralight italic font-caslon-condensed text-custom-purple lg:text-[0.8em] xl:text-[0.95em]">wisheillanatasha@gmail.com</p>
                       </div>
                     </div>
                     <div className="w-[5%]"></div>
                     <div className="w-[70%]">
-                      <p className="font-semilight font-jakarta-sans text-custom-purple text-justify lg:text-[0.8em] xl:text-[1em]">
+                      <p data-reveal className="font-semilight font-jakarta-sans text-custom-purple text-justify lg:text-[0.8em] xl:text-[1em]">
                         Sebanyak 9.942.004 turis asing mengunjungi Indonesia dari Januari hingga Oktober 2023, terutama untuk menikmati keindahan alam, dengan 46,72% memilih Bali sebagai destinasi utama. Meskipun banyak daerah lain di Indonesia, seperti tempat hiking di Jawa Timur, juga menawarkan
                         keindahan alam, awareness turis asing terhadap potensi wisata di daerah tersebut masih rendah. Hiking populer di kalangan turis asing, terutama dari Australia, dan dapat meningkatkan ekonomi lokal di berbagai daerah pegunungan di Indonesia. Kurangnya informasi dalam bahasa
                         Inggris tentang lokasi hiking di Jawa Timur di internet menjadi salah satu hambatan. Maka dari itu, prototype aplikasi HikeIndo dapat menjadi solusi yang menyediakan informasi lengkap tentang lokasi hiking di Jawa Timur dapat membantu turis asing dan mendorong sektor
@@ -68,21 +68,21 @@ const GD2 = () => {
                 </div>
               </div>
               <div className="w-[4.5%]"></div>
-              <img src={Profile} className="flex justify-between items-start text-center w-[37.5%]" alt="Picture1" />
+              <img data-reveal="img" loading="lazy" decoding="async" src={Profile} className="flex justify-between items-start text-center w-[37.5%]" alt="Picture1" />
             </div>
             <div className="flex gap-5 lg:mb-16 xl:mb-20">
               <div className="w-[40%]">
-                <img src={Picture1} className="flex justify-between items-start text-center" />
+                <img data-reveal="img" loading="lazy" decoding="async" src={Picture1} className="flex justify-between items-start text-center" />
               </div>
               <div className="w-[19%]">
-                <img src={Picture2} className="flex justify-between items-start text-center w-[100%] mb-2" />
+                <img data-reveal="img" loading="lazy" decoding="async" src={Picture2} className="flex justify-between items-start text-center w-[100%] mb-2" />
               </div>
               <div className="w-[19%]">
-                <img src={Picture3} className="flex justify-between items-start text-center w-[100%] mb-2" />
-                <img src={Picture4} className="flex justify-between items-start text-center w-[100% mt-3" />
+                <img data-reveal="img" loading="lazy" decoding="async" src={Picture3} className="flex justify-between items-start text-center w-[100%] mb-2" />
+                <img data-reveal="img" loading="lazy" decoding="async" src={Picture4} className="flex justify-between items-start text-center w-[100% mt-3" />
               </div>
               <div className="w-[19%] self-end">
-                <img src={Picture5} className="flex justify-between items-start text-center w-[100%] mb-2" />
+                <img data-reveal="img" loading="lazy" decoding="async" src={Picture5} className="flex justify-between items-start text-center w-[100%] mb-2" />
               </div>
             </div>
             <div className="flex flex-col relative lg:pb-56 xl:pb-72">
@@ -96,34 +96,34 @@ const GD2 = () => {
           <div className="flex flex-col lg:hidden">
             <div className="flex mt-8">
               <div className="w-full h-full flex flex-col">
-                <p className="font-bold font-jakarta-sans text-custom-purple leading-tight text-[12px] mt-2 mb-10">HikeIndo</p>
+                <p data-reveal="mask" className="font-bold font-jakarta-sans text-custom-purple leading-tight text-[12px] mt-2 mb-10">HikeIndo</p>
                 <div className="flex flex-col">
                   <p className="font-extralight font-caslon-condensed text-custom-purple text-[8px] mb-1">Natasha Wisheilla</p>
                   <div className="flex">
-                    <img src={Email} className="flex justify-between items-start text-center w-[3%] mr-1" />
+                    <img loading="lazy" decoding="async" src={Email} className="flex justify-between items-start text-center w-[3%] mr-1" />
                     <p className="font-extralight italic font-caslon-condensed text-custom-purple text-[7px]">wisheillanatasha@gmail.com</p>
                   </div>
                 </div>
               </div>
-              <img src={Profile} className="flex justify-between items-start text-center w-[35%]" alt="Picture1" />
+              <img data-reveal="img" loading="lazy" decoding="async" src={Profile} className="flex justify-between items-start text-center w-[35%]" alt="Picture1" />
             </div>
             <div className="flex flex-col pl-10 mt-2">
-              <p className="font-semilight font-jakarta-sans text-custom-purple text-justify text-[8px]">
+              <p data-reveal className="font-semilight font-jakarta-sans text-custom-purple text-justify text-[8px]">
                 Sebanyak 9.942.004 turis asing mengunjungi Indonesia dari Januari hingga Oktober 2023, terutama untuk menikmati keindahan alam, dengan 46,72% memilih Bali sebagai destinasi utama. Meskipun banyak daerah lain di Indonesia, seperti tempat hiking di Jawa Timur, juga menawarkan keindahan
                 alam, awareness turis asing terhadap potensi wisata di daerah tersebut masih rendah. Hiking populer di kalangan turis asing, terutama dari Australia, dan dapat meningkatkan ekonomi lokal di berbagai daerah pegunungan di Indonesia. Kurangnya informasi dalam bahasa Inggris tentang
                 lokasi hiking di Jawa Timur di internet menjadi salah satu hambatan. Maka dari itu, prototype aplikasi HikeIndo dapat menjadi solusi yang menyediakan informasi lengkap tentang lokasi hiking di Jawa Timur dapat membantu turis asing dan mendorong sektor pariwisata di luar Bali.
               </p>
               <div className="flex flex-col mt-2">
                 <div className="flex gap-2 h-fit">
-                  <img src={Mobile1} className="flex justify-between items-start text-center w-[50%] h-fit" />
+                  <img data-reveal="img" loading="lazy" decoding="async" src={Mobile1} className="flex justify-between items-start text-center w-[50%] h-fit" />
                   <div className="flex flex-col w-[25%] pt-1  ">
-                    <img src={Mobile2} className="flex justify-between items-start text-center h-[47%] w-fit" />
-                    <img src={Mobile2} className="flex justify-between items-start text-center h-[47%] w-fit" />
+                    <img data-reveal="img" loading="lazy" decoding="async" src={Mobile2} className="flex justify-between items-start text-center h-[47%] w-fit" />
+                    <img data-reveal="img" loading="lazy" decoding="async" src={Mobile2} className="flex justify-between items-start text-center h-[47%] w-fit" />
                   </div>
                 </div>
                 <div className="flex w-[50%]">
-                  <img src={Mobile3} className="flex justify-between items-start text-center w-[50%] h-fit" />
-                  <img src={Mobile4} className="flex justify-between items-start text-center w-[50%] h-fit" />
+                  <img data-reveal="img" loading="lazy" decoding="async" src={Mobile3} className="flex justify-between items-start text-center w-[50%] h-fit" />
+                  <img data-reveal="img" loading="lazy" decoding="async" src={Mobile4} className="flex justify-between items-start text-center w-[50%] h-fit" />
                 </div>
                 <div className="w-full flex items-end justify-end mt-8 mb-4">
                   <p className="self-end font-light underline font-jakarta-sans text-custom-purple text-justify text-[8px]">
